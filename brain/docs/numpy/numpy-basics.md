@@ -1,0 +1,302 @@
+---
+title: NumPy Basics
+type: note
+tags:
+  - numpy
+  - python
+  - machine-learning
+created: 2026-12-26
+updated: 2026-12-27
+status: growing
+---
+
+# 🧮 NumPy Basics — Notes from the Official Docs
+
+> 📓 **Source notebook:** [`notebooks/numpy/basics.ipynb`](../../notebooks/numpy/basics.ipynb)
+> 🎯 **Goal:** Learn NumPy step by step, straight from the official documentation.
+> 🗂️ **Generated with:** [[template]] — re-run the template whenever the notebook grows.
+> 🧭 **Topic hub:** [[NumPy]] · **Parent:** [[Machine Learning Basics]]
+
+---
+
+## 📑 Table of Contents
+
+1. [📦 Setup & Imports](#-setup--imports)
+2. [🧱 Creating a 2D Array](#-creating-a-2d-array)
+3. [🔍 Array Attributes](#-array-attributes)
+4. [🏗️ How to Create a Basic Array](#-how-to-create-a-basic-array)
+5. [🔀 Adding, Removing & Sorting Elements](#-adding-removing--sorting-elements)
+6. [🧷 Joining Arrays with `np.concatenate()`](#-joining-arrays-with-npconcatenate)
+7. [🧊 Multidimensional Arrays (3D) & `ndim`](#-multidimensional-arrays-3d--ndim)
+
+---
+
+## 📦 Setup & Imports
+
+Every NumPy script starts with the community-standard alias `np`.
+
+```python
+import numpy as np
+import math
+```
+
+| Import | Why |
+| --- | --- |
+| `numpy as np` | The main library, always imported as `np` by convention |
+| `math` | Standard library, used later to verify `np.prod`-style math with `math.prod()` |
+
+---
+
+## 🧱 Creating a 2D Array
+
+Create a **2D array** with `np.array()` by passing a list of lists (rows inside an outer list).
+
+```python
+a = np.array([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]])  # a 2D array
+print(a, a.ndim, a.shape)
+```
+
+**Output:**
+
+```text
+[[ 1  2  3  4]
+ [ 5  6  7  8]
+ [ 9 10 11 12]] 2 (3, 4)
+```
+
+💡 **Gotcha:** NumPy can't put newlines between "array" and the next args, so `print(a, a.ndim, a.shape)` prints everything on a few lines.
+
+---
+
+## 🔍 Array Attributes
+
+**Covers:** `ndim`, `shape`, `size`, and `dtype`.
+
+```python
+print(a.shape)  # to check the shape of the array
+print(a.size)   # to check how many elements in the array
+print(a.ndim)   # to check which dimension of the array is
+
+b = math.prod([3, 4])  # checking the math function for me only
+print(b)
+
+# Remember these concepts (just to make sure something)
+len(a.shape) == a.ndim
+a.size == math.prod(a.shape)
+```
+
+**Output:**
+
+```text
+(3, 4)
+12
+2
+12
+```
+
+### 🧠 The Three Core Attributes
+
+| Attribute | Meaning | Value for `a` |
+| --- | --- | --- |
+| `a.shape` | Tuple of the length of each dimension `(rows, cols)` | `(3, 4)` |
+| `a.size` | Total number of elements | `12` |
+| `a.ndim` | Number of dimensions (axes) | `2` |
+
+### ✅ Golden Rules
+
+- `len(a.shape) == a.ndim` → the length of `shape` **is** the number of dimensions.
+- `a.size == math.prod(a.shape)` → the total number of elements is the product of all dimensions.
+
+🧪 **`math.prod([3, 4])` → `12`** — multiplies all numbers in an iterable. Handy for verifying the rules above.
+
+---
+
+## 🏗️ How to Create a Basic Array
+
+**Covers:** `np.zeros()`, `np.ones()`, `np.empty()`, `np.arange()`, `np.linspace()`, and the `dtype` keyword.
+
+```python
+# Creating an array filled with only zeros (0):
+print(np.zeros(5))
+# Or an array filled with 1's:
+print(np.ones(5))
+# Create an empty array with 2 elements
+print(np.empty(1))  # output may vary — it generates random numbers inside the array
+
+# Create an array with a range of elements:
+# starts with 0 and works like Python's normal range function (start:stop:step)
+print(np.arange(7))
+print(np.arange(2, 9, 2))
+
+# You can also use np.linspace() to create an array with values
+# that are spaced linearly in a specified interval: (num=5)
+print(np.linspace(0, 20, num=5))
+
+"""
+Specifying your data type:
+While the default data type is floating point (np.float64),
+you can explicitly specify which data type you want using the "dtype" keyword.
+"""
+
+x = np.ones(7, dtype=np.int64)
+print(x)
+```
+
+**Output:**
+
+```text
+[0. 0. 0. 0. 0.]
+[1. 1. 1. 1. 1.]
+[<arbitrary uninitialized value>]   # varies every run
+[0 1 2 3 4 5 6]
+[2 4 6 8]
+[ 0.  5. 10. 15. 20.]
+[1 1 1 1 1 1 1]
+```
+
+### 📋 Cheat Sheet
+
+| Function | What it does | Example result |
+| --- | --- | --- |
+| `np.zeros(n)` | Array of `n` zeros (float64 by default) | `[0. 0. 0. 0. 0.]` |
+| `np.ones(n)` | Array of `n` ones (float64 by default) | `[1. 1. 1. 1. 1.]` |
+| `np.empty(n)` | **Uninitialized** array — contents are whatever was in memory (looks random) | arbitrary values |
+| `np.arange(stop)` / `np.arange(start, stop, step)` | Like Python's `range()` but returns an ndarray | `np.arange(7)` → `[0 1 2 3 4 5 6]` |
+| `np.linspace(start, stop, num=5)` | `num` values spaced **linearly** from `start` to `stop` (**inclusive**) | `[0. 5. 10. 15. 20.]` |
+
+### ⚠️ Key Differences
+
+- **`arange`** excludes `stop` (like `range`), and `step` controls the gap.
+- **`linspace`** includes both `start` and `stop`, and `num` controls **how many** points.
+- Default dtype is **floating point (`np.float64`)**, even when numbers look whole.
+- Pass `dtype=np.int64` (etc.) to force a specific type — e.g. `np.ones(7, dtype=np.int64)` → `[1 1 1 1 1 1 1]`.
+
+---
+
+## 🔀 Adding, Removing & Sorting Elements
+
+**Covers:** `np.sort()`, `np.concatenate()`.
+
+```python
+"""
+Sorting an array is simple with "np.sort()".
+You can specify the axis, kind, and order when you call the function.
+"""
+
+arr = np.array([[2, 1, 5, 3, 7, 4, 6, 8]])
+print(arr)
+print(np.sort(arr))  # Sorting the array with the help of "np.sort()"
+```
+
+**Output:**
+
+```text
+[[2 1 5 3 7 4 6 8]]
+[[1 2 3 4 5 6 7 8]]
+```
+
+### 🧠 Notes
+
+- `np.sort(arr)` returns a **new sorted array** — `arr` itself stays unchanged (so `print(arr)` still shows the unsorted values).
+- Optional arguments: `axis`, `kind`, and `order` (useful later for structured arrays).
+- `arr` here is a 2D array with one row, so sorting happens along the last axis by default.
+
+### 🧰 More Sorting Functions
+
+In addition to `sort`, which returns a **sorted copy** of an array, you can use:
+
+| Function | What it does |
+| --- | --- |
+| `np.argsort()` | **Indirect sort** along a specified axis — returns the *indices* that would sort the array |
+| `np.lexsort()` | **Indirect stable sort** on **multiple keys** |
+| `np.searchsorted()` | Finds elements in a **sorted array** (where a value would be inserted to keep order) |
+| `np.partition()` | **Partial sort** — puts the k-th element in its sorted position, smaller values before, larger after |
+
+📖 **Read more:** [NumPy `sort` documentation](https://numpy.org/devdocs/reference/generated/numpy.sort.html#numpy.sort)
+
+### 🚧 Still to cover
+
+- Hands-on examples of `argsort`, `lexsort`, `searchsorted`, and `partition`.
+
+---
+
+## 🧷 Joining Arrays with `np.concatenate()`
+
+**Covers:** `np.concatenate()` along `axis=0`.
+
+```python
+y = np.array([[1, 2], [3, 4]])
+z = np.array([[5, 6]])
+
+print(np.concatenate((y, z), axis=0))
+```
+
+**Output:** *(not stored in notebook — expected result)*
+
+```text
+# expected (not stored in notebook)
+[[1 2]
+ [3 4]
+ [5 6]]
+```
+
+### 🧠 Notes
+
+- `np.concatenate((a, b), axis=0)` joins arrays along the **first axis (rows)** — the arrays must match in every other dimension.
+- Here `y` has shape `(2, 2)` and `z` has shape `(1, 2)`; both have 2 columns, so stacking on `axis=0` gives a `(3, 2)` result.
+- Watch the tuple of arrays: `np.concatenate((y, z))` takes a **sequence** as its first argument, not two separate positional arguments.
+
+💡 **Rule of thumb:** `axis=0` stacks vertically (adds rows) · `axis=1` stacks horizontally (adds columns).
+
+---
+
+## 🧊 Multidimensional Arrays (3D) & `ndim`
+
+**Covers:** building a 3D array from nested lists and checking its number of dimensions with `.ndim`.
+
+```python
+array_example = np.array([[[1, 2, 3, 4], 
+                           [5, 6, 7, 8]],
+                          [[9, 1, 3, 6], 
+                           [2, 7, 0, 5]],
+                          [[1, 4, 9, 3], 
+                           [8, 9, 7, 5]]])
+print(array_example.ndim)
+```
+
+**Output:** *(not stored in notebook — expected result)*
+
+```text
+# expected (not stored in notebook)
+3
+```
+
+### 🧠 Notes
+
+- Three levels of nested lists → a **3D array**: `array_example.shape` is `(3, 2, 4)` (3 blocks × 2 rows × 4 columns).
+- `array_example.ndim` → `3` — one dimension per nesting level, and `len(array_example.shape) == 3`.
+- Compare with `a`, the 2D array from earlier: two nesting levels (a list of rows) → `ndim == 2`.
+
+💡 **Rule of thumb:** count the nested bracket levels to predict `ndim`; the shape tuple has one entry per level, from outermost to innermost.
+
+---
+
+## 🔗 Connections
+
+- 🧭 Topic hub: [[NumPy]]
+- 🧠 Parent: [[Machine Learning Basics]]
+- 🧩 Template: [[template]]
+
+---
+
+## 🗂️ Sync Info
+
+- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`
+- 🔁 **Last updated:** 2026-12-27
+- 🔜 **Next update:** add new notebook cells, then ask: *"create the md file of my code"*
+
+<!--
+Sync ledger — used by brain/docs/template.md during merges, do not delete.
+Last cell id: 1f2f3242
+Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim
+-->
