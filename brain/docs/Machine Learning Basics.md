@@ -43,15 +43,18 @@ brain/docs/
 ├── seaborn/                        ← notes coming soon
 ├── scikit-learn/                   ← notes coming soon
 └── logs/
-    ├── 📊 notes-sync-log.xlsx      ← Excel automation sync history
+    ├── 📊 notes-sync-log.xlsx      ← Excel notes automation history
+    ├── 📊 git-sync-log.xlsx        ← Excel git auto-commit/push history
     ├── .notebook-hashes.txt        ← hidden hash state
-    └── .automation-output.log      ← hidden raw run output
+    ├── .automation-output.log      ← hidden raw run output (notes sync)
+    └── .git-automation-output.log  ← hidden raw run output (git push)
 ```
 
 ## 🔗 Connections
 
 - 🧩 Universal notes template: [[template]]
 - 📊 Auto-sync history (Excel): `brain/docs/logs/notes-sync-log.xlsx`
+- 📊 Git push history (Excel): `brain/docs/logs/git-sync-log.xlsx`
 
 ## 📝 Notes
 
