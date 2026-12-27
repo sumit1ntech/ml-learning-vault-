@@ -16,3 +16,6 @@ __pycache__/
 brain/docs/logs/.notebook-hashes.txt
 brain/docs/logs/.automation-output.log
 *.log
+
+# 📊 Local git-sync log (written after each push; kept out of commits to avoid loops)
+brain/docs/logs/git-sync-log.xlsx
