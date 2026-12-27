@@ -1,9 +1,63 @@
-# machine-learning
+# 📓 machine-learning
 
-Personal NumPy/Pandas learning notes inside the Obsidian vault at `/Users/sumitbhaya/projects`.
+Personal **NumPy / Pandas / Matplotlib / Seaborn / Scikit-learn** learning workspace inside the Obsidian vault at `/Users/sumitbhaya/projects`.
 
-- `notebooks/numpy/basics.ipynb` — NumPy basics
-- `notebooks/pandas/` — placeholder for future Pandas notebooks
-- `requirements.txt` — pinned packages from the shared `/Users/sumitbhaya/projects/.venv` (Python 3.15.3)
-- study notes + Obsidian graph live in `../brain/docs/` — start at `../brain/docs/Machine Learning Basics.md`; notes are generated with `../brain/docs/template.md`
-- `AGENTS.md` — concise instructions for AI coding agents
+This folder holds the **code + automation for turning notebooks into study notes**. The notes themselves live in the vault at [`../brain/docs/`](../brain/docs/Machine%20Learning%20Basics.md).
+
+---
+
+## 📁 Inside this folder
+
+```text
+machine-learning/
+├── notebooks/
+│   ├── numpy/basics.ipynb      ← current notebook (NumPy official docs)
+│   ├── pandas/                 ← ready for future notebooks
+│   ├── matplotlib/
+│   ├── seaborn/
+│   └── scikit-learn/
+├── scripts/
+│   ├── notes-sync.sh           ← detects notebook changes, runs the OpenCode notes agent
+│   └── log_to_excel.py         ← writes rows to brain/docs/logs/notes-sync-log.xlsx
+├── requirements.txt            ← pinned snapshot of ../.venv (Python 3.15.3)
+└── README.md
+```
+
+> 🧭 Workspace-wide agent rules live one level up at [`../AGENTS.md`](../AGENTS.md).
+
+---
+
+## 🚀 Environment
+
+```bash
+# shared venv lives at /Users/sumitbhaya/projects/.venv
+/Users/sumitbhaya/projects/.venv/bin/python --version   # Python 3.15.3
+
+# install pinned packages (if recreating the env)
+pip install -r requirements.txt
+```
+
+Notebook kernel: **`.venv (3.15.3)`**.
+
+---
+
+## 🧠 How notes get generated
+
+**Option A — automatic (daily 21:00 IST):**  
+`scripts/notes-sync.sh` hashes every notebook, and only if something changed runs an OpenCode agent that follows [`../brain/docs/template.md`](../brain/docs/template.md) to create/merge notes in `../brain/docs/<subject>/`, link them into the Obsidian graph, and log the result in `../brain/docs/logs/notes-sync-log.xlsx`.
+
+**Option B — instant:**  
+Ask the agent: *"create the md file of my code"*.
+
+**New subject:** create `notebooks/<subject>/<name>.ipynb`; the notes automation creates the matching `brain/docs/<subject>/` note + `ml-basics/<Subject>.md` hub.
+
+**Git auto-sync (daily 21:30 IST):** `../scripts/git-autosync.sh` commits and pushes the whole vault to GitHub. Log: `../brain/docs/logs/git-sync-log.xlsx`.
+
+---
+
+## 📚 Notes & docs
+
+- 🧠 Notes home: [`../brain/docs/Machine Learning Basics.md`](../brain/docs/Machine%20Learning%20Basics.md)
+- 🧩 Notes template: [`../brain/docs/template.md`](../brain/docs/template.md)
+- 📘 NumPy notes: [`../brain/docs/numpy/numpy-basics.md`](../brain/docs/numpy/numpy-basics.md)
+- 🗺️ Workspace agent guide: [`../AGENTS.md`](../AGENTS.md)
