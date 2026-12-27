@@ -21,6 +21,7 @@ _No notes yet — `notebooks/pandas/` is ready for the first notebook._
 ## 🔗 Connections
 
 - ⬆️ Parent: [[Machine Learning Basics]]
+- 🧩 Notes template: [[template]]
 - 📖 Official docs: <https://pandas.pydata.org/docs/user_guide/index.html>
 
 ## 🚧 Coming next

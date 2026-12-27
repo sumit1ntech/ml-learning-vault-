@@ -22,6 +22,7 @@ _No notes yet._
 ## 🔗 Connections
 
 - ⬆️ Parent: [[Machine Learning Basics]]
+- 🧩 Notes template: [[template]]
 - 📖 Official docs: <https://matplotlib.org/stable/users/index.html>
 
 ## 🚧 Coming next

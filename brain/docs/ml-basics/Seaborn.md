@@ -22,5 +22,6 @@ _No notes yet._
 ## 🔗 Connections
 
 - ⬆️ Parent: [[Machine Learning Basics]]
+- 🧩 Notes template: [[template]]
 - 📊 Related: [[Matplotlib]]
 - 📖 Official docs: <https://seaborn.pydata.org/tutorial.html>

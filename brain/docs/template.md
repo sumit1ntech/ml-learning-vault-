@@ -6,7 +6,7 @@ tags:
   - notes
   - workflow
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-27
 status: evergreen
 aliases:
   - template
@@ -14,7 +14,7 @@ aliases:
 
 # 📝 Notebook → Markdown Notes Template
 
-> 🌍 **Universal template** — works for **any** subject (NumPy, Pandas, Matplotlib, Scikit-learn, …). One template, many notes files.
+> 🌍 **Universal template** — works for **any** subject ([[NumPy]], [[Pandas]], [[Matplotlib]], [[Seaborn]], [[Scikit-learn]], and future topics). One template, many notes files.
 > 🎯 **What this is:** The reusable blueprint for turning a Jupyter notebook into beautiful, readable study notes.
 > 🤖 **How to use it:** When the notebook grows, say **"create the md file of my code"**.
 > The agent will read this template + the notebook + the existing notes file, then **merge** the new material in.
@@ -35,7 +35,23 @@ aliases:
 | 📚 Extra docs | `brain/docs/*.md` | Reference as `[label](file.md)` relative links |
 
 > 🆕 **New subject later?** Make a new output file (e.g. `brain/docs/pandas/pandas-basics.md`) using this same template, and start a fresh sync ledger.
-> 🧭 **Graph placement:** Every notes file links to its topic hub in `brain/docs/ml-basics/` (e.g. [[Pandas]]) and to [[Machine Learning Basics]], so it shows up under the right node in Obsidian's graph view. Add the new note to its hub's `📓 Notes` table too.
+> 🧭 **Graph placement:** Every notes file links to its topic hub in `brain/docs/ml-basics/` (e.g. [[NumPy]], [[Pandas]], [[Matplotlib]], [[Seaborn]], [[Scikit-learn]]) and to [[Machine Learning Basics]], so it shows up under the right node in Obsidian's graph view. Add the new note to its hub's `📓 Notes` table too.
+
+---
+
+## 🔗 Connected Topic Hubs
+
+This universal template powers the notes for **every** topic hub in the vault:
+
+| 🧭 Hub | 📁 Subject folder | 📌 Status |
+| --- | --- | --- |
+| [[NumPy]] | `brain/docs/numpy/` | 🟢 active |
+| [[Pandas]] | `brain/docs/pandas/` | ⚪ ready |
+| [[Matplotlib]] | `brain/docs/matplotlib/` | ⚪ ready |
+| [[Seaborn]] | `brain/docs/seaborn/` | ⚪ ready |
+| [[Scikit-learn]] | `brain/docs/scikit-learn/` | ⚪ ready |
+
+⬆️ **Parent:** [[Machine Learning Basics]]
 
 ---
 

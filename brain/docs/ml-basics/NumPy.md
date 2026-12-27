@@ -33,6 +33,7 @@ status: growing
 ## 🔗 Connections
 
 - ⬆️ Parent: [[Machine Learning Basics]]
+- 🧩 Notes template: [[template]]
 - 📓 Source notebook: `machine-learning/notebooks/numpy/basics.ipynb`
 - 📖 Official docs: <https://numpy.org/devdocs/user/absolute_beginners.html>
 
