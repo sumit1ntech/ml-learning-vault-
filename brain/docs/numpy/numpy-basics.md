@@ -92,7 +92,10 @@ a.size == math.prod(a.shape)
 12
 2
 12
+True
 ```
+
+> `True` is the result of the last expression, `a.size == math.prod(a.shape)` (stored as the cell's `execute_result`).
 
 ### 🧠 The Three Core Attributes
 
@@ -147,12 +150,14 @@ print(x)
 ```text
 [0. 0. 0. 0. 0.]
 [1. 1. 1. 1. 1.]
-[<arbitrary uninitialized value>]   # varies every run
+[1.]
 [0 1 2 3 4 5 6]
 [2 4 6 8]
 [ 0.  5. 10. 15. 20.]
 [1 1 1 1 1 1 1]
 ```
+
+> ⚠️ The `[1.]` from `np.empty(1)` is **uninitialized memory** — that value is from this run and will vary on every execution (even though the notebook comment says "2 elements", the code passes `1`).
 
 ### 📋 Cheat Sheet
 
@@ -185,6 +190,7 @@ You can specify the axis, kind, and order when you call the function.
 
 arr = np.array([[2, 1, 5, 3, 7, 4, 6, 8]])
 print(arr)
+# Return a sorted copy of an array.
 print(np.sort(arr))  # Sorting the array with the help of "np.sort()"
 ```
 
@@ -204,6 +210,18 @@ print(np.sort(arr))  # Sorting the array with the help of "np.sort()"
 ### 🧰 More Sorting Functions
 
 In addition to `sort`, which returns a **sorted copy** of an array, you can use:
+
+**Output:** *(stored `execute_result` of the docstring cell)*
+
+```text
+In addition to sort, which returns a sorted copy of an array, you can use:
+
+argsort, which is an indirect sort along a specified axis,
+lexsort, which is an indirect stable sort on multiple keys,
+searchsorted, which will find elements in a sorted array, and
+partition, which is a partial sort.
+To read more about sorting an array, see: sort.
+```
 
 | Function | What it does |
 | --- | --- |
@@ -228,13 +246,12 @@ In addition to `sort`, which returns a **sorted copy** of an array, you can use:
 y = np.array([[1, 2], [3, 4]])
 z = np.array([[5, 6]])
 
-print(np.concatenate((y, z), axis=0))
+print(np.concatenate((y,z), axis=0))
 ```
 
-**Output:** *(not stored in notebook — expected result)*
+**Output:**
 
 ```text
-# expected (not stored in notebook)
 [[1 2]
  [3 4]
  [5 6]]
@@ -252,7 +269,7 @@ print(np.concatenate((y, z), axis=0))
 
 ## 🧊 Multidimensional Arrays (3D) & `ndim`
 
-**Covers:** building a 3D array from nested lists and checking its number of dimensions with `.ndim`.
+**Covers:** building a 3D array from nested lists and checking `.ndim`, `.size`, and `.shape`.
 
 ```python
 array_example = np.array([[[1, 2, 3, 4], 
@@ -262,19 +279,24 @@ array_example = np.array([[[1, 2, 3, 4],
                           [[1, 4, 9, 3], 
                            [8, 9, 7, 5]]])
 print(array_example.ndim)
+print(array_example.size)
+print(array_example.shape)
 ```
 
-**Output:** *(not stored in notebook — expected result)*
+**Output:**
 
 ```text
-# expected (not stored in notebook)
 3
+24
+(3, 2, 4)
 ```
 
 ### 🧠 Notes
 
 - Three levels of nested lists → a **3D array**: `array_example.shape` is `(3, 2, 4)` (3 blocks × 2 rows × 4 columns).
 - `array_example.ndim` → `3` — one dimension per nesting level, and `len(array_example.shape) == 3`.
+- `array_example.size` → `24` (`3 × 2 × 4`), confirming `size == math.prod(shape)` for 3D arrays too.
+- `array_example.shape` → `(3, 2, 4)`, matching the earlier rule `len(shape) == ndim`.
 - Compare with `a`, the 2D array from earlier: two nesting levels (a list of rows) → `ndim == 2`.
 
 💡 **Rule of thumb:** count the nested bracket levels to predict `ndim`; the shape tuple has one entry per level, from outermost to innermost.
