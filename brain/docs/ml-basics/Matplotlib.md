@@ -15,6 +15,10 @@ status: seed
 > 📚 Topic hub for learning **Matplotlib** (plots and visualizations).
 > ⬆️ Parent: [[Machine Learning Basics]]
 
+## 📓 Notebooks
+
+_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added._
+
 ## 📓 Notes
 
 _No notes yet._

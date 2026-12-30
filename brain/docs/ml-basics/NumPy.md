@@ -14,12 +14,20 @@ status: growing
 > 📚 Topic hub for learning **NumPy** from the official documentation.
 > ⬆️ Parent: [[Machine Learning Basics]]
 
-## 📓 Notes
+## 📓 Notebooks
+
+Every NumPy notebook connects directly to this hub:
+
+| Notebook | What's inside |
+| --- | --- |
+| [[basics.ipynb]] | NumPy basics from the official docs |
+| [[questions.ipynb]] | Practice questions and answers |
+
+## 📘 Notes
 
 | Note | What it is |
 | --- | --- |
-| [[numpy-basics]] | My study notes from the NumPy official docs (`machine-learning/notebooks/numpy/basics.ipynb`) |
-| [[numpy-questions]] | Practice questions and answers (`machine-learning/notebooks/numpy/questions.ipynb`) |
+| [[numpy-basics]] | All my NumPy study notes (covers every NumPy notebook above) |
 | [[template]] | The reusable template that turns my notebooks into these notes |
 
 ## 🗺️ Topic Graph
@@ -28,7 +36,8 @@ status: growing
 🧠 Machine Learning Basics
 └── 🧮 NumPy
     ├── 📘 numpy-basics
-    ├── 📘 numpy-questions
+    ├── 📓 basics.ipynb
+    ├── 📓 questions.ipynb
     └── 🧩 template
 ```
 
@@ -36,7 +45,7 @@ status: growing
 
 - ⬆️ Parent: [[Machine Learning Basics]]
 - 🧩 Notes template: [[template]]
-- 📓 Source notebook: `machine-learning/notebooks/numpy/basics.ipynb`
+- 📓 Notebooks: [[basics.ipynb]] · [[questions.ipynb]]
 - 📖 Official docs: <https://numpy.org/devdocs/user/absolute_beginners.html>
 
 ## 🚧 Coming next

@@ -14,6 +14,10 @@ status: seed
 > 📚 Topic hub for learning **Pandas** (DataFrames, Series, data cleaning).
 > ⬆️ Parent: [[Machine Learning Basics]]
 
+## 📓 Notebooks
+
+_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added._
+
 ## 📓 Notes
 
 _No notes yet — `notebooks/pandas/` is ready for the first notebook._

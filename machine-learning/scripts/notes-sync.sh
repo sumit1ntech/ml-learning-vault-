@@ -67,11 +67,7 @@ while IFS= read -r entry; do
   file="${rel#*/}"
   stem="${file%.ipynb}"
 
-  if [[ "$stem" == "$subject"* ]]; then
-    note_rel="brain/docs/$subject/$stem.md"
-  else
-    note_rel="brain/docs/$subject/$subject-$stem.md"
-  fi
+  note_rel="brain/docs/$subject/$subject-basics.md"
 
   hub="$(find "$DOCS/ml-basics" -maxdepth 1 -type f -iname "${subject}.md" -exec basename {} .md \; 2>/dev/null | head -1)"
   if [ -z "$hub" ]; then
@@ -101,12 +97,13 @@ Working directories:
 
 Do this now:
 1. Read /Users/sumitbhaya/projects/brain/docs/template.md and follow it exactly.
-2. For each NEW/EDIT notebook (paths are relative to the repo, e.g. notebooks/numpy/basics.ipynb):
+2. GRAPH RULE: One subject = ONE note file/node. NEVER create a separate note per notebook/ipynb (e.g. do NOT create numpy-questions.md).
+   For each NEW/EDIT notebook (paths are relative to the repo, e.g. notebooks/numpy/questions.ipynb):
    - subject = its folder name (numpy, pandas, ...), stem = filename without .ipynb.
-   - Note file = /Users/sumitbhaya/projects/brain/docs/<subject>/<subject>-<stem>.md (if stem already starts with subject, just <stem>.md). Existing example: notebooks/numpy/basics.ipynb -> brain/docs/numpy/numpy-basics.md.
-   - If the note does not exist: create it from the template (frontmatter, title, header quote, TOC, sections with verbatim python code blocks + text outputs + tables/callouts, Connections, Sync Info with ledger). Create the subject folder if missing.
-   - If the note exists: merge ONLY new cells vs its sync ledger / synced cells list, per the template merge rules. Keep existing content, append/merge new sections before Connections, update TOC, synced cells, Last updated date, and ledger.
-   - Ensure hub /Users/sumitbhaya/projects/brain/docs/ml-basics/<Subject>.md exists (capitalized subject name) and lists [[<note-basename>]] in its Notes table, and links [[Machine Learning Basics]]. If the subject is new, create hub + folder + notebooks/<subject>/ folder and add the row to /Users/sumitbhaya/projects/brain/docs/Machine Learning Basics.md.
+   - Subject note = /Users/sumitbhaya/projects/brain/docs/<subject>/<subject>-basics.md (e.g. numpy-basics.md for ALL numpy notebooks).
+   - If the subject note does not exist: create it from the template (frontmatter, title, header quote listing all source notebooks, TOC, sections with verbatim python code blocks + text outputs + tables/callouts, Connections, Sync Info with ledger covering all notebooks). Create the subject folder if missing.
+   - If the subject note exists: merge ONLY new cells vs its sync ledger / synced cells list, per the template merge rules. Even if the cells come from a different notebook of the same subject (e.g. questions.ipynb -> numpy-basics.md), merge them into that SAME note as a new section before Connections. Update TOC, Notebooks covered, synced cells, Last updated date, and ledger (Notebooks line).
+   - Ensure hub /Users/sumitbhaya/projects/brain/docs/ml-basics/<Subject>.md exists (capitalized subject name), lists [[<subject>-basics]] in its 📘 Notes table, links [[Machine Learning Basics]], and has a 📓 Notebooks section with a DIRECT wikilink to every notebook file of the subject, e.g. [[basics.ipynb]], [[questions.ipynb]]. Add a link for the changed notebook there if missing. If the subject is new, create hub + folder + notebooks/<subject>/ folder and add the row to /Users/sumitbhaya/projects/brain/docs/Machine Learning Basics.md.
    - Note must link [[<Subject>]] and [[Machine Learning Basics]].
    - For DELETED notebooks: do not delete notes; just mention it in your summary.
 3. Do NOT modify anything inside /Users/sumitbhaya/projects/brain/docs/logs/ (the automation script writes the Excel log itself).

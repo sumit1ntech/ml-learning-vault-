@@ -12,7 +12,7 @@ status: growing
 
 # 🧮 NumPy Basics — Notes from the Official Docs
 
-> 📓 **Source notebook:** [`notebooks/numpy/basics.ipynb`](../../notebooks/numpy/basics.ipynb)
+> 📓 **Source notebooks:** [`notebooks/numpy/basics.ipynb`](../../notebooks/numpy/basics.ipynb) · [`notebooks/numpy/questions.ipynb`](../../notebooks/numpy/questions.ipynb)
 > 🎯 **Goal:** Learn NumPy step by step, straight from the official documentation.
 > 🗂️ **Generated with:** [[template]] — re-run the template whenever the notebook grows.
 > 🧭 **Topic hub:** [[NumPy]] · **Parent:** [[Machine Learning Basics]]
@@ -31,6 +31,7 @@ status: growing
 8. [🔍 Array Methods & Type Casting](#-array-methods--type-casting)
 9. [🐍 Python List vs NumPy Array](#-python-list-vs-numpy-array)
 10. [📊 Aggregation Functions](#-aggregation-functions)
+11. [🧪 Practice — Sorting an Array with `np.sort()`](#-practice--sorting-an-array-with-npsort)
 
 ---
 
@@ -451,6 +452,27 @@ print(np.var(array))
 
 ---
 
+## 🧪 Practice — Sorting an Array with `np.sort()`
+
+**Source notebook:** [`questions.ipynb`](../../../machine-learning/notebooks/numpy/questions.ipynb)
+**Covers:** `np.sort()` on a 1D integer array.
+
+```python
+import numpy as np
+
+arr = np.array([45, 12, 89, 3, 67, 21, 9, 100, 1])
+sort_arr = np.sort(arr)
+print(sort_arr)
+```
+
+### 🧠 Notes
+
+- `np.sort(arr)` returns a **new sorted array** in ascending order — the original `arr` is left untouched.
+- The result is assigned to `sort_arr`, so `sort_arr` holds `[  1   3   9  12  21  45  67  89 100]`.
+- ⚠️ No output is stored in the notebook for this cell (run it to see the printed array).
+
+---
+
 ## 🔗 Connections
 
 - 🧭 Topic hub: [[NumPy]]
@@ -461,12 +483,14 @@ print(np.var(array))
 
 ## 🗂️ Sync Info
 
-- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `082f36f5`, `037fb170`, `dfde3e25`, `f00bbc22`, `94b98a19`, `b841d322`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`
+- 📓 **Notebooks covered:** `notebooks/numpy/basics.ipynb`, `notebooks/numpy/questions.ipynb`
+- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `082f36f5`, `037fb170`, `dfde3e25`, `f00bbc22`, `94b98a19`, `b841d322`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`, `703aba53`, `2b7442df`
 - 🔁 **Last updated:** 2026-12-30
 - 🔜 **Next update:** add new notebook cells, then ask: *"create the md file of my code"*
 
 <!--
 Sync ledger — used by brain/docs/template.md during merges, do not delete.
-Last cell id: 1f2f3242
-Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim | Array Methods & Type Casting | Python List vs NumPy Array | Aggregation Functions
+Last cell id: 2b7442df
+Notebooks: notebooks/numpy/basics.ipynb | notebooks/numpy/questions.ipynb
+Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim | Array Methods & Type Casting | Python List vs NumPy Array | Aggregation Functions | Practice — Sorting an Array with np.sort()
 -->

@@ -109,12 +109,16 @@ ml-learning-vault-/
 ```text
 🧠 Machine Learning Basics
 ├── 🧮 NumPy
-│   └── 📘 numpy-basics
+│   ├── 📘 numpy-basics        ← ONE note per subject
+│   ├── 📓 basics.ipynb        ← every notebook file links directly to its hub
+│   └── 📓 questions.ipynb
 ├── 🐼 Pandas
 ├── 📊 Matplotlib
 ├── 🎨 Seaborn
 └── 🤖 Scikit-learn
 ```
+
+> 🧭 **Graph rule:** one subject → one subject note (`<subject>-basics.md`), and every `.ipynb` notebook connects **directly** to its subject hub (`[[questions.ipynb]]` → `NumPy`). No separate note node is created per notebook.
 
 Every note links **up** to its topic hub and to the parent MOC, so the graph grows itself as each topic is added. Start reading at [`brain/docs/Machine Learning Basics.md`](brain/docs/Machine%20Learning%20Basics.md).
 
@@ -143,14 +147,14 @@ pip install -r machine-learning/requirements.txt
 ## 📝 Adding new notes
 
 **Option A — automatic 🤖**  
-Create or edit any notebook under `machine-learning/notebooks/<subject>/`. At 21:00 IST the Notes Sync agent detects the change, creates/merges the note, links it in the graph, and logs it in Excel. At 21:30 IST Git Auto-Sync commits and pushes everything.
+Create or edit any notebook under `machine-learning/notebooks/<subject>/`. At 21:00 IST the Notes Sync agent detects the change, merges the notes into the subject's single note (`<subject>-basics.md`), links the `.ipynb` file directly from the subject hub, and logs it in Excel. At 21:30 IST Git Auto-Sync commits and pushes everything.
 
 **Option B — instant ⚡**  
 Ask your OpenCode agent: *"create the md file of my code"*. It follows [`brain/docs/template.md`](brain/docs/template.md), merges only the new cells (using the sync ledger), and updates the graph + logs.
 
 **Adding a brand-new subject 🆕**
 1. Create `machine-learning/notebooks/<subject>/` and add a notebook.
-2. The agent auto-creates `brain/docs/<subject>/` + `brain/docs/ml-basics/<Subject>.md` and links it from the parent MOC.
+2. The agent auto-creates `brain/docs/<subject>/<subject>-basics.md` + `brain/docs/ml-basics/<Subject>.md`, links the `.ipynb` directly in the hub, and links the hub from the parent MOC.
 
 ---
 

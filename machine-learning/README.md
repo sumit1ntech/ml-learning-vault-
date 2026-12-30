@@ -49,7 +49,9 @@ Notebook kernel: **`.venv (3.15.3)`**.
 **Option B — instant:**  
 Ask the agent: *"create the md file of my code"*.
 
-**New subject:** create `notebooks/<subject>/<name>.ipynb`; the notes automation creates the matching `brain/docs/<subject>/` note + `ml-basics/<Subject>.md` hub.
+**New notebook in an existing subject:** add `notebooks/<subject>/<name>.ipynb`; its notes merge into the subject's single note (`brain/docs/<subject>/<subject>-basics.md`), and the `.ipynb` file gets linked directly from the `ml-basics/<Subject>.md` hub's `📓 Notebooks` section. No separate note node is created per notebook.
+
+**New subject:** create `notebooks/<subject>/<name>.ipynb`; the notes automation creates the matching `brain/docs/<subject>/<subject>-basics.md` note + `ml-basics/<Subject>.md` hub, and links the notebook directly in the hub.
 
 **Git auto-sync (daily 21:30 IST):** `../scripts/git-autosync.sh` commits and pushes the whole vault to GitHub. Log: `../brain/docs/logs/git-sync-log.xlsx`.
 

@@ -15,6 +15,10 @@ status: seed
 > 📚 Topic hub for learning **Seaborn** (statistical data visualization built on Matplotlib).
 > ⬆️ Parent: [[Machine Learning Basics]]
 
+## 📓 Notebooks
+
+_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added._
+
 ## 📓 Notes
 
 _No notes yet._
