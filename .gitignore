@@ -19,3 +19,6 @@ brain/docs/logs/.automation-output.log
 
 # 📊 Local git-sync log (written after each push; kept out of commits to avoid loops)
 brain/docs/logs/git-sync-log.xlsx
+
+# ⚙️ Local OpenCode config (personal setup, not for publication)
+.config/
