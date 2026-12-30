@@ -134,6 +134,10 @@ print(np.empty(1))  # output may vary — it generates random numbers inside the
 print(np.arange(7))
 print(np.arange(2, 9, 2))
 
+# Create an array with custom elements & custom shape
+print("Custom elements & custom shape")
+print(np.full((3, 3), 9))
+
 # You can also use np.linspace() to create an array with values
 # that are spaced linearly in a specified interval: (num=5)
 print(np.linspace(0, 20, num=5))
@@ -146,9 +150,12 @@ you can explicitly specify which data type you want using the "dtype" keyword.
 
 x = np.ones(7, dtype=np.int64)
 print(x)
+
+# Creating an identity matrix -> np.eye()
+print(np.eye(3))  # with 3 rows and 3 columns
 ```
 
-**Output:**
+**Output:** *(expected — this cell has no stored output in the notebook)*
 
 ```text
 [0. 0. 0. 0. 0.]
@@ -156,8 +163,15 @@ print(x)
 [1.]
 [0 1 2 3 4 5 6]
 [2 4 6 8]
+Custom elements & custom shape
+[[9 9 9]
+ [9 9 9]
+ [9 9 9]]
 [ 0.  5. 10. 15. 20.]
 [1 1 1 1 1 1 1]
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
 ```
 
 > ⚠️ The `[1.]` from `np.empty(1)` is **uninitialized memory** — that value is from this run and will vary on every execution (even though the notebook comment says "2 elements", the code passes `1`).
@@ -171,6 +185,8 @@ print(x)
 | `np.empty(n)` | **Uninitialized** array — contents are whatever was in memory (looks random) | arbitrary values |
 | `np.arange(stop)` / `np.arange(start, stop, step)` | Like Python's `range()` but returns an ndarray | `np.arange(7)` → `[0 1 2 3 4 5 6]` |
 | `np.linspace(start, stop, num=5)` | `num` values spaced **linearly** from `start` to `stop` (**inclusive**) | `[0. 5. 10. 15. 20.]` |
+| `np.full(shape, fill_value)` | Array of the given `shape` filled with `fill_value` | `np.full((3, 3), 9)` → 3×3 array of `9`s |
+| `np.eye(n)` | `n × n` **identity matrix** (1s on the diagonal, 0s elsewhere; floats by default) | `np.eye(3)` → 3×3 identity |
 
 ### ⚠️ Key Differences
 
@@ -284,14 +300,24 @@ array_example = np.array([[[1, 2, 3, 4],
 print(array_example.ndim)
 print(array_example.size)
 print(array_example.shape)
+
+# This is also a 3D array
+arr3d = np.array([[[1,2], [3,4], [5,6], [7,8]]])
+print(arr3d)
+print(f"DIM = {arr3d.ndim}, Size = {arr3d.size}, Shape = {arr3d.shape}")
 ```
 
-**Output:**
+**Output:** *(expected — this cell has no stored output in the notebook)*
 
 ```text
 3
 24
 (3, 2, 4)
+[[[1 2]
+  [3 4]
+  [5 6]
+  [7 8]]]
+DIM = 3, Size = 8, Shape = (1, 4, 2)
 ```
 
 ### 🧠 Notes
@@ -301,6 +327,7 @@ print(array_example.shape)
 - `array_example.size` → `24` (`3 × 2 × 4`), confirming `size == math.prod(shape)` for 3D arrays too.
 - `array_example.shape` → `(3, 2, 4)`, matching the earlier rule `len(shape) == ndim`.
 - Compare with `a`, the 2D array from earlier: two nesting levels (a list of rows) → `ndim == 2`.
+- `arr3d` is still **3D** (`ndim = 3`) even though its first axis has length 1: `shape = (1, 4, 2)`, so `size = 1 × 4 × 2 = 8`.
 
 💡 **Rule of thumb:** count the nested bracket levels to predict `ndim`; the shape tuple has one entry per level, from outermost to innermost.
 
@@ -319,6 +346,23 @@ print(arr1.dtype)  # its float64 bcz the array have some floating values
 arr1_typechange = arr1.astype(int)  # converting to INT64
 print(arr1_typechange.dtype)
 print(arr1_typechange)
+
+# Calculate array memory usage
+arr2 = np.array([1, 2, 4, 5.6, 7.80, 9], dtype=np.int32)
+print(f"Array: {arr2}")
+print(f"Data Type: {arr2.dtype}")
+print(f"Total Storage: {arr2.nbytes}")
+```
+
+**Output:**
+
+```text
+float64
+int64
+[1 2 4 5 7 9]
+Array: [1 2 4 5 7 9]
+Data Type: int32
+Total Storage: 24
 ```
 
 ### 🧠 Notes
@@ -326,6 +370,8 @@ print(arr1_typechange)
 - **`arr1.dtype`** → `float64` — NumPy promotes the whole array to a common type; one float in the list makes every element a float.
 - **`arr1.astype(int)`** returns a **new array** cast to `int64` (the original `arr1` is unchanged).
 - Casting a float to an integer **truncates** the fractional part (`5.6` → `5`, `7.80` → `7`), it does not round.
+- **`dtype=np.int32`** converts values at creation time too — the floats are truncated to whole numbers (`5.6` → `5`, `7.80` → `7`) and stored as 32-bit integers.
+- **`arr2.nbytes`** → `24` — total bytes used: `6` elements × `4` bytes per `int32` = `24` bytes.
 
 ⚠️ **Gotcha:** `np.array([1, 2, 4, 5.6, 7.80, 9])` stores all values as floats, so `print(arr1)` shows them as `1.`, `2.`, … after conversion only `astype(int)` makes them whole integers.
 
