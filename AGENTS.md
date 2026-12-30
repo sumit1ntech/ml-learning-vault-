@@ -21,7 +21,7 @@ Git repo root: `/Users/sumitbhaya/projects` (GitHub: `sumit1ntech/ml-learning-va
 │       ├── Machine Learning Basics.md   ← parent MOC / graph root
 │       ├── template.md                  ← universal notebook → notes template
 │       ├── ml-basics/                   ← topic hubs: NumPy.md, Pandas.md, Matplotlib.md, Seaborn.md, Scikit-learn.md
-│       ├── numpy/numpy-basics.md        ← ONE subject note per subject (all numpy notebooks merge here)
+│       ├── numpy/NumPy Hub.md           ← ONE subject note per subject (all numpy notebooks merge here)
 │       ├── pandas/ matplotlib/ seaborn/ scikit-learn/   ← placeholder folders for future notes
 │       └── logs/
 │           ├── notes-sync-log.xlsx      ← Excel log of every note created/merged (tracked)
@@ -59,7 +59,7 @@ Git repo root: `/Users/sumitbhaya/projects` (GitHub: `sumit1ntech/ml-learning-va
 ### 2. 🧠 Notes generation (manual trigger)
 When the user says **"create the md file of my code"** (or similar):
 1. Read `brain/docs/template.md` first — it is the **universal template**. Follow it exactly.
-2. Read the changed notebook(s) and the **single subject note** at `brain/docs/<subject>/<subject>-basics.md` (e.g. all NumPy notebooks → `brain/docs/numpy/numpy-basics.md`).
+2. Read the changed notebook(s) and the **single subject note** at `brain/docs/<subject>/<Subject> Hub.md` (e.g. all NumPy notebooks → `brain/docs/numpy/NumPy Hub.md`, Pandas → `brain/docs/pandas/Pandas Hub.md`).
 3. **New subject note** → create from template: YAML frontmatter, header quote listing all source notebooks, TOC, sections with verbatim `python` code blocks + `text` outputs + tables/callouts, Connections, Sync Info with sync ledger.
 4. **Existing subject note** → merge **only new cells** by comparing notebook cell IDs against the sync ledger / synced-cells line. New cells from another notebook of the same subject (e.g. `questions.ipynb`) also merge into this SAME note — **never create a separate note file per notebook**. Never duplicate or delete existing content. Update TOC, `Notebooks covered`, synced cells, Last updated date, ledger.
 5. Keep the graph connected: the note links `[[<Subject>]]` and `[[Machine Learning Basics]]`; the hub `brain/docs/ml-basics/<Subject>.md` lists the subject note in its 📘 Notes table, and has a `## 📓 Notebooks` section linking **every notebook file directly** as `[[<name>.ipynb]]` (e.g. `[[basics.ipynb]]`, `[[questions.ipynb]]`). New subject → create hub + subject folder + add row to `Machine Learning Basics.md`.
@@ -67,8 +67,8 @@ When the user says **"create the md file of my code"** (or similar):
    ```sh
    /Users/sumitbhaya/projects/.venv/bin/python machine-learning/scripts/log_to_excel.py \
      "YYYY-MM-DD" "HH:MM" "🆕 Note created|🔄 Notes merged" \
-     "notebooks/<subject>/<name>.ipynb" "brain/docs/<subject>/<subject>-basics.md" \
-     "<cells>" "[[<subject>-basics]] linked from [[<Subject>]]" "✅ Success"
+     "notebooks/<subject>/<name>.ipynb" "brain/docs/<subject>/<Subject> Hub.md" \
+     "<cells>" "[[<Subject> Hub]] linked from [[<Subject>]]" "✅ Success"
    ```
 
 ### 3. ⏰ Automation 1 — Notes Sync (daily 21:00 IST)
@@ -102,7 +102,7 @@ Both `.xlsx` logs are styled with headers, wrap, borders, zebra rows, and color-
 - `brain/docs/logs/git-sync-log.xlsx` is **gitignored on purpose** (written after each push to keep the repo clean). `notes-sync-log.xlsx` is tracked.
 - Hidden automation state (`.notebook-hashes.txt`, `*.log` output) is gitignored — never commit it, never delete it unless the user asks.
 - Preserve the learner's original comments/voice in notes; fix typos silently; state facts accurately.
-- **Graph rule:** one subject = one note (`<subject>-basics.md`). Never create a separate note node per notebook/ipynb (e.g. no `numpy-questions.md`). Link each `.ipynb` file **directly** from its subject hub's `📓 Notebooks` section (`[[questions.ipynb]]`).
+- **Graph rule:** one subject = one note node named `<Subject> Hub` (`brain/docs/<subject>/<Subject> Hub.md`, e.g. `NumPy Hub`, `Pandas Hub`). Never create a separate note node per notebook/ipynb (e.g. no `numpy-questions.md`). Link each `.ipynb` file **directly** from its subject hub's `📓 Notebooks` section (`[[questions.ipynb]]`).
 - When adding a new note file (subject note or hub), link it from its hub/parent and keep the Obsidian graph connected.
 - Commit/push only when asked or via the automation; the repo auto-pushes daily at 21:30 IST.
 - The old `machine-learning/AGENTS.md` was moved to this root file so agents see the whole workspace (notes + code + automations).

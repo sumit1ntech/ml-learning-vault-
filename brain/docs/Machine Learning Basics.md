@@ -37,7 +37,7 @@ brain/docs/
 │   ├── 🎨 Seaborn.md
 │   └── 🤖 Scikit-learn.md
 ├── numpy/
-│   └── 📘 numpy-basics.md
+│   └── 📘 NumPy Hub.md
 ├── pandas/                         ← notes coming soon
 ├── matplotlib/                     ← notes coming soon
 ├── seaborn/                        ← notes coming soon
@@ -59,4 +59,4 @@ brain/docs/
 ## 📝 Notes
 
 - Add a new `[[Topic]]` node in `brain/docs/ml-basics/` when starting a new library.
-- Link each new topic note from its topic hub (e.g. NumPy notes → [[NumPy]]).
+- Link each new topic note from its topic hub (e.g. NumPy notes → [[NumPy Hub]], notebooks → [[NumPy]]).

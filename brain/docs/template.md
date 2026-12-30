@@ -18,7 +18,7 @@ aliases:
 > 🎯 **What this is:** The reusable blueprint for turning Jupyter notebooks into beautiful, readable study notes.
 > 🤖 **How to use it:** When the notebook grows, say **"create the md file of my code"**.
 > The agent will read this template + the notebook + the existing subject note, then **merge** the new material in.
-> 🧭 **Graph rule (important):** One subject hub node → one subject note node (`<subject>-basics.md`) → and every `.ipynb` notebook file connects **directly** to the subject hub (`[[<name>.ipynb]]`). **Never create a separate note node per notebook/ipynb file** — merge all notebooks of a subject into its single subject note.
+> 🧭 **Graph rule (important):** One subject hub node → one subject note node named `<Subject> Hub` (`brain/docs/<subject>/<Subject> Hub.md`, e.g. `NumPy Hub`, `Pandas Hub`) → and every `.ipynb` notebook file connects **directly** to the subject hub (`[[<name>.ipynb]]`). **Never create a separate note node per notebook/ipynb file** — merge all notebooks of a subject into its single `<Subject> Hub` note.
 
 ---
 
@@ -28,15 +28,15 @@ aliases:
 | --- | --- | --- |
 | 📥 Source | `machine-learning/notebooks/<subject>/<name>.ipynb` | The notebook(s) being studied (e.g. `basics.ipynb`, `questions.ipynb` for NumPy) |
 | 🧩 This template | `brain/docs/template.md` | Universal — never edited by a merge, only rules + shape |
-| 📤 Subject note | `brain/docs/<subject>/<subject>-basics.md` | **Single** notes file per subject; all notebooks merge here |
+| 📤 Subject note | `brain/docs/<subject>/<Subject> Hub.md` | **Single** notes file per subject (node name `<Subject> Hub`); all notebooks merge here |
 | 📓 Notebook links | `[[<name>.ipynb]]` in hub's `📓 Notebooks` section | Connects each notebook file **directly** to the subject hub node |
 | 🧭 Topic hub | `brain/docs/ml-basics/<Subject>.md` | Links the subject note (`📘 Notes`) + every notebook (`📓 Notebooks`) |
 | 🧠 Parent MOC | `brain/docs/Machine Learning Basics.md` | Root of the knowledge graph |
 | 📜 Sync log | `brain/docs/logs/notes-sync-log.xlsx` | Excel history of every note created/merged (date, time, files) — written by the automation script |
 | 📚 Extra docs | `brain/docs/*.md` | Reference as `[label](file.md)` relative links |
 
-> 🆕 **New subject later?** Create the hub `brain/docs/ml-basics/<Subject>.md`, the subject note `brain/docs/<subject>/<subject>-basics.md` (from this template, fresh ledger), and link the notebook directly in the hub: `[[<name>.ipynb]]`. Add the hub row to [[Machine Learning Basics]].
-> 🧭 **Graph shape:** `Machine Learning Basics` → `<Subject>` hub → `<subject>-basics` note + each `[[<name>.ipynb]]` file. The subject note also links back to its hub and parent; the hub links back to the note and lists every notebook file.
+> 🆕 **New subject later?** Create the hub `brain/docs/ml-basics/<Subject>.md`, the subject note `brain/docs/<subject>/<Subject> Hub.md` (from this template, fresh ledger), and link the notebook directly in the hub: `[[<name>.ipynb]]`. Add the hub row to [[Machine Learning Basics]].
+> 🧭 **Graph shape:** `Machine Learning Basics` → `<Subject>` hub → `<Subject> Hub` note (e.g. `NumPy Hub`, `Pandas Hub`) + each `[[<name>.ipynb]]` file. The subject note also links back to its hub and parent; the hub links back to the note and lists every notebook file.
 > 🚫 **Do NOT** create `brain/docs/<subject>/<notebook-name>.md` notes (like `numpy-questions.md`) — one subject note only!
 
 ---
@@ -173,13 +173,13 @@ status: growing
 
 When told **"create the md file of my code"**, run this procedure:
 
-1. **📖 Read** the notebook(s) (`machine-learning/notebooks/<subject>/<name>.ipynb`), the existing subject note (`brain/docs/<subject>/<subject>-basics.md`, if any), and this template.
+1. **📖 Read** the notebook(s) (`machine-learning/notebooks/<subject>/<name>.ipynb`), the existing subject note (`brain/docs/<subject>/<Subject> Hub.md`, if any), and this template.
 2. **🔎 Find new cells.** Each notebook cell has an `id`. Compare against the **sync ledger** at the bottom of the subject note (and the `📌 Notebook cells synced` line). Cell IDs are unique across notebooks.
 3. **🧩 Map new cells** to an existing `##` section if they extend a concept; otherwise create a new `##` section. If the cells come from a **different notebook of the same subject**, add them as a section in the SAME subject note (never create a new note file for that notebook).
 4. **🪄 Write** in the style of this template — code blocks verbatim, explanations, tables, callouts.
 5. **🔗 Update** the Table of Contents, the synced-cells list, `Notebooks covered`, the date, and the ledger.
 6. **🚫 Never:**
-   - **create a separate note per notebook/ipynb** (no `numpy-questions.md`; only `numpy-basics.md`),
+   - **create a separate note per notebook/ipynb** (no `numpy-questions.md`; only `NumPy Hub.md`),
    - delete or rewrite existing sections unless the notebook itself removed/changed cells (then update to match),
    - duplicate content already present,
    - reorder existing sections (append new sections at the end, before `🔗 Connections`),
@@ -191,7 +191,7 @@ When told **"create the md file of my code"**, run this procedure:
    - the topic hub has a `## 📓 Notebooks` section with a **direct wikilink to every notebook file** of that subject, e.g. `[[basics.ipynb]]`, `[[questions.ipynb]]` — add the new notebook link there too. Do **not** create a note node for it.
 10. **📜 Log every sync (Excel):** the Notes Sync automation script appends rows to `brain/docs/logs/notes-sync-log.xlsx` automatically — automated agents must NOT edit the logs folder. For a manual merge, run:
     ```sh
-    /Users/sumitbhaya/projects/.venv/bin/python scripts/log_to_excel.py "YYYY-MM-DD" "HH:MM" "🆕 Note created|🔄 Notes merged" "notebooks/<subject>/<name>.ipynb" "brain/docs/<subject>/<subject>-basics.md" "<cells>" "[[<subject>-basics]] linked from [[<Subject>]]" "✅ Success"
+    /Users/sumitbhaya/projects/.venv/bin/python scripts/log_to_excel.py "YYYY-MM-DD" "HH:MM" "🆕 Note created|🔄 Notes merged" "notebooks/<subject>/<name>.ipynb" "brain/docs/<subject>/<Subject> Hub.md" "<cells>" "[[<Subject> Hub]] linked from [[<Subject>]]" "✅ Success"
     ```
     Columns: Date | Time | Action | Notebook | Note file | Cells synced | Node updated | Status.
 
@@ -222,6 +222,6 @@ The HTML comment is invisible when rendered but gives the merge a reliable recor
 | You say | Agent does |
 | --- | --- |
 | *"create the md file of my code"* | Reads notebook + this template + existing subject note → merges new cells; links new notebook file directly in hub |
-| *"create the md file from scratch"* | Regenerates `brain/docs/<subject>/<subject>-basics.md` from the notebook(s) using this template |
+| *"create the md file from scratch"* | Regenerates `brain/docs/<subject>/<Subject> Hub.md` from the notebook(s) using this template |
 | *"reformat / fix the notes"* | Applies §3 style rules to the whole subject note |
-| *"new subject: <name>"* | Creates hub `brain/docs/ml-basics/<Name>.md` + subject note `brain/docs/<name>/<name>-basics.md` from this template with a fresh ledger, links the `.ipynb` directly in the hub, and links hub from [[Machine Learning Basics]] |
+| *"new subject: <name>"* | Creates hub `brain/docs/ml-basics/<Name>.md` + subject note `brain/docs/<name>/<Name> Hub.md` from this template with a fresh ledger, links the `.ipynb` directly in the hub, and links hub from [[Machine Learning Basics]] |

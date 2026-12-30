@@ -27,7 +27,7 @@ Every NumPy notebook connects directly to this hub:
 
 | Note | What it is |
 | --- | --- |
-| [[numpy-basics]] | All my NumPy study notes (covers every NumPy notebook above) |
+| [[NumPy Hub]] | All my NumPy study notes (covers every NumPy notebook above) |
 | [[template]] | The reusable template that turns my notebooks into these notes |
 
 ## 🗺️ Topic Graph
@@ -35,7 +35,7 @@ Every NumPy notebook connects directly to this hub:
 ```text
 🧠 Machine Learning Basics
 └── 🧮 NumPy
-    ├── 📘 numpy-basics
+    ├── 📘 NumPy Hub
     ├── 📓 basics.ipynb
     ├── 📓 questions.ipynb
     └── 🧩 template

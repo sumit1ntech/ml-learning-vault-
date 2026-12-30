@@ -1,5 +1,5 @@
 ---
-title: NumPy Basics
+title: NumPy Hub
 type: note
 tags:
   - numpy
@@ -8,9 +8,12 @@ tags:
 created: 2026-12-26
 updated: 2026-12-30
 status: growing
+aliases:
+  - numpy-basics
+  - NumPy Basics
 ---
 
-# 🧮 NumPy Basics — Notes from the Official Docs
+# 🧮 NumPy Hub — Notes from the Official Docs
 
 > 📓 **Source notebooks:** [`notebooks/numpy/basics.ipynb`](../../notebooks/numpy/basics.ipynb) · [`notebooks/numpy/questions.ipynb`](../../notebooks/numpy/questions.ipynb)
 > 🎯 **Goal:** Learn NumPy step by step, straight from the official documentation.
