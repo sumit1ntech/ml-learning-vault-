@@ -6,7 +6,7 @@ tags:
   - python
   - machine-learning
 created: 2026-12-26
-updated: 2026-12-27
+updated: 2026-12-30
 status: growing
 ---
 
@@ -28,6 +28,9 @@ status: growing
 5. [🔀 Adding, Removing & Sorting Elements](#-adding-removing--sorting-elements)
 6. [🧷 Joining Arrays with `np.concatenate()`](#-joining-arrays-with-npconcatenate)
 7. [🧊 Multidimensional Arrays (3D) & `ndim`](#-multidimensional-arrays-3d--ndim)
+8. [🔍 Array Methods & Type Casting](#-array-methods--type-casting)
+9. [🐍 Python List vs NumPy Array](#-python-list-vs-numpy-array)
+10. [📊 Aggregation Functions](#-aggregation-functions)
 
 ---
 
@@ -303,6 +306,105 @@ print(array_example.shape)
 
 ---
 
+## 🔍 Array Methods & Type Casting
+
+**Covers:** `.dtype`, `.astype()`.
+
+```python
+# Checking any array type
+arr1 = np.array([1, 2, 4, 5.6, 7.80, 9])
+print(arr1.dtype)  # its float64 bcz the array have some floating values
+
+# Changing array type | Type Conversion
+arr1_typechange = arr1.astype(int)  # converting to INT64
+print(arr1_typechange.dtype)
+print(arr1_typechange)
+```
+
+### 🧠 Notes
+
+- **`arr1.dtype`** → `float64` — NumPy promotes the whole array to a common type; one float in the list makes every element a float.
+- **`arr1.astype(int)`** returns a **new array** cast to `int64` (the original `arr1` is unchanged).
+- Casting a float to an integer **truncates** the fractional part (`5.6` → `5`, `7.80` → `7`), it does not round.
+
+⚠️ **Gotcha:** `np.array([1, 2, 4, 5.6, 7.80, 9])` stores all values as floats, so `print(arr1)` shows them as `1.`, `2.`, … after conversion only `astype(int)` makes them whole integers.
+
+---
+
+## 🐍 Python List vs NumPy Array
+
+**Covers:** elementwise arithmetic (vectorization), scalar broadcasting, and `+ 5` / `* 2` behaviour.
+
+```python
+# Increasing +5 in Normal PyList:
+pyList = [1, 3, 7, 9, 6, 4]
+print(pyList * 2)  # it replicates the list
+
+for i in range(len(pyList)):
+    pyList[i] = pyList[i] + 5
+print(pyList)
+
+# Increasing +5 in NumPy Array:
+np_array = np.array([1, 3, 7, 9, 6, 4])
+print(np_array + 5)
+print(np_array * 2)  # it multiplies 2 with each element (automatically)
+```
+
+### 🧠 Python List vs NumPy Array
+
+| Operation | Python `list` | NumPy `ndarray` |
+| --- | --- | --- |
+| `x * 2` | **Repeats** the sequence: `[1, 3, 7, 9, 6, 4, 1, 3, 7, 9, 6, 4]` | **Elementwise multiply**: `[ 2  6 14 18 12  8]` |
+| `x + 5` | ❌ `TypeError` (can only concatenate list) | **Broadcasts** the scalar to every element: `[ 6  8 12 14 11  9]` |
+| `x + 5` effect | Needs an explicit `for` loop | One vectorized expression |
+
+💡 **Why NumPy wins:** elementwise operations run in compiled C loops, so they are both shorter to write and much faster than Python loops — no `for` loop needed.
+
+---
+
+## 📊 Aggregation Functions
+
+**Covers:** `np.sum()`, `np.mean()`, `np.median()`, `np.min()`, `np.max()`, `np.std()`, `np.var()`.
+
+```python
+array = np.array([10, 20, 30, 40, 50])
+print(np.sum(array))
+print(np.mean(array))
+print(np.median(array))
+print(np.min(array))
+print(np.max(array))
+print(np.std(array))
+print(np.var(array))
+```
+
+**Output:**
+
+```text
+150
+30.0
+30.0
+10
+50
+14.142135623730951
+200.0
+```
+
+### 📋 Aggregation Cheat Sheet
+
+| Function | Result for `[10, 20, 30, 40, 50]` | Meaning |
+| --- | --- | --- |
+| `np.sum()` | `150` | Total of all elements |
+| `np.mean()` | `30.0` | Average (`sum / n`) |
+| `np.median()` | `30.0` | Middle value when sorted |
+| `np.min()` | `10` | Smallest element |
+| `np.max()` | `50` | Largest element |
+| `np.std()` | `14.142135623730951` | Standard deviation (√variance) |
+| `np.var()` | `200.0` | Variance (average squared distance from the mean) |
+
+💡 **Tip:** all of these accept an optional `axis=` argument to aggregate row-wise or column-wise on 2D+ arrays (e.g. `np.sum(a, axis=0)` sums each column).
+
+---
+
 ## 🔗 Connections
 
 - 🧭 Topic hub: [[NumPy]]
@@ -313,12 +415,12 @@ print(array_example.shape)
 
 ## 🗂️ Sync Info
 
-- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`
-- 🔁 **Last updated:** 2026-12-27
+- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `082f36f5`, `037fb170`, `dfde3e25`, `f00bbc22`, `94b98a19`, `b841d322`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`
+- 🔁 **Last updated:** 2026-12-30
 - 🔜 **Next update:** add new notebook cells, then ask: *"create the md file of my code"*
 
 <!--
 Sync ledger — used by brain/docs/template.md during merges, do not delete.
 Last cell id: 1f2f3242
-Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim
+Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim | Array Methods & Type Casting | Python List vs NumPy Array | Aggregation Functions
 -->
