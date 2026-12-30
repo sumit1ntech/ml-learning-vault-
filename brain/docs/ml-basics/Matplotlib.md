@@ -1,27 +1,23 @@
 ---
 title: Matplotlib
-type: moc
+type: topic
 tags:
   - matplotlib
   - visualization
   - topic
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-30
 status: seed
 ---
 
 # 📊 Matplotlib
 
-> 📚 Topic hub for learning **Matplotlib** (plots and visualizations).
+> 📚 Single topic node for learning **Matplotlib** (plots and visualizations).
 > ⬆️ Parent: [[Machine Learning Basics]]
 
 ## 📓 Notebooks
 
-_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added._
-
-## 📓 Notes
-
-_No notes yet._
+_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added; study notes merge into this same node._
 
 ## 🔗 Connections
 

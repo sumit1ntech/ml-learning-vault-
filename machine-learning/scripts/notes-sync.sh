@@ -72,7 +72,7 @@ while IFS= read -r entry; do
     hub="$(echo "$subject" | awk -F- '{for(i=1;i<=NF;i++) $i=toupper(substr($i,1,1)) substr($i,2); OFS="-"; print}')"
   fi
 
-  note_rel="brain/docs/$subject/$hub Hub.md"
+  note_rel="brain/docs/ml-basics/$hub.md"
 
   if [ "$kind" = "DELETED" ]; then
     action="🗑️ Notebook deleted"
@@ -97,14 +97,13 @@ Working directories:
 
 Do this now:
 1. Read /Users/sumitbhaya/projects/brain/docs/template.md and follow it exactly.
-2. GRAPH RULE: One subject = ONE note file/node. NEVER create a separate note per notebook/ipynb (e.g. do NOT create numpy-questions.md).
+2. GRAPH RULE: ONE node per topic total. NEVER create a second hub/note node for a subject (e.g. NO "NumPy Hub") and NEVER create a separate note per notebook/ipynb (e.g. do NOT create numpy-questions.md). The single topic node for numpy is /Users/sumitbhaya/projects/brain/docs/ml-basics/NumPy.md (node name "NumPy"); pandas -> brain/docs/ml-basics/Pandas.md (node name "Pandas"), etc. All study notes, notebook links, and the sync ledger live in that ONE node.
    For each NEW/EDIT notebook (paths are relative to the repo, e.g. notebooks/numpy/questions.ipynb):
    - subject = its folder name (numpy, pandas, ...), stem = filename without .ipynb.
-   - Subject note = /Users/sumitbhaya/projects/brain/docs/<subject>/<Subject> Hub.md (node name "<Subject> Hub", e.g. NumPy Hub.md for ALL numpy notebooks, Pandas Hub.md for pandas, Matplotlib Hub.md, Seaborn Hub.md, Scikit-learn Hub.md). Title it the same: "NumPy Hub", "Pandas Hub", etc.
-   - If the subject note does not exist: create it from the template (frontmatter title "<Subject> Hub", header quote listing all source notebooks, TOC, sections with verbatim python code blocks + text outputs + tables/callouts, Connections, Sync Info with ledger covering all notebooks). Create the subject folder if missing.
-   - If the subject note exists: merge ONLY new cells vs its sync ledger / synced cells list, per the template merge rules. Even if the cells come from a different notebook of the same subject (e.g. questions.ipynb -> NumPy Hub.md), merge them into that SAME note as a new section before Connections. Update TOC, Notebooks covered, synced cells, Last updated date, and ledger (Notebooks line).
-   - Ensure hub /Users/sumitbhaya/projects/brain/docs/ml-basics/<Subject>.md exists (capitalized subject name), lists [[<Subject> Hub]] in its 📘 Notes table, links [[Machine Learning Basics]], and has a 📓 Notebooks section with a DIRECT wikilink to every notebook file of the subject, e.g. [[basics.ipynb]], [[questions.ipynb]]. Add a link for the changed notebook there if missing. If the subject is new, create hub + folder + notebooks/<subject>/ folder and add the row to /Users/sumitbhaya/projects/brain/docs/Machine Learning Basics.md.
-   - Note must link [[<Subject>]] and [[Machine Learning Basics]].
+   - Topic node = /Users/sumitbhaya/projects/brain/docs/ml-basics/<Subject>.md (capitalized subject name: NumPy.md for ALL numpy notebooks, Pandas.md for pandas, Matplotlib.md, Seaborn.md, Scikit-learn.md). Title/frontmatter title "<Subject>" (e.g. "NumPy", "Pandas").
+   - If the topic node does not exist: create it from the template (frontmatter title "<Subject>", type topic, source notebooks quote, 📓 Notebooks table with direct wikilinks, TOC, sections with verbatim python code blocks + text outputs + tables/callouts, Connections to [[Machine Learning Basics]] + template + notebooks, Sync Info with ledger covering all notebooks). Create the file if missing.
+   - If the topic node exists: merge ONLY new cells vs its sync ledger / synced cells list, per the template merge rules. Even if the cells come from a different notebook of the same subject (e.g. questions.ipynb -> brain/docs/ml-basics/NumPy.md), merge them into that SAME node as a new section before Connections. Update TOC, 📓 Notebooks table (add direct [[<name>.ipynb]] link if new), Notebooks covered, synced cells, Last updated date, and ledger (Notebooks line).
+   - Keep the graph connected: the single topic node links [[Machine Learning Basics]], and has a 📓 Notebooks section with a DIRECT wikilink to every notebook file of the subject, e.g. [[basics.ipynb]], [[questions.ipynb]]. Add a link for the changed notebook there if missing. Do NOT create any other node. If the subject is new, create the topic node, add its row to /Users/sumitbhaya/projects/brain/docs/Machine Learning Basics.md, and ensure notebooks/<subject>/ folder exists.
    - For DELETED notebooks: do not delete notes; just mention it in your summary.
 3. Do NOT modify anything inside /Users/sumitbhaya/projects/brain/docs/logs/ (the automation script writes the Excel log itself).
 4. Do NOT edit template.md. Finish with a short summary of files changed.
@@ -127,7 +126,7 @@ while IFS='|' read -r kind path action note_rel hub subject; do
     row_status="⚠️ Kept notes"
   else
     note_base="${note_rel##*/}"; note_base="${note_base%.md}"
-    node="[[${note_base}]] linked from [[${hub}]]"
+    node="[[${note_base}]] linked from [[Machine Learning Basics]]"
     if [ $STATUS -eq 0 ]; then
       row_status="✅ Success"
     else

@@ -1,27 +1,23 @@
 ---
 title: Scikit-learn
-type: moc
+type: topic
 tags:
   - scikit-learn
   - machine-learning
   - topic
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-30
 status: seed
 ---
 
 # 🤖 Scikit-learn
 
-> 📚 Topic hub for learning **Scikit-learn** (classical machine learning models).
+> 📚 Single topic node for learning **Scikit-learn** (classical machine learning models).
 > ⬆️ Parent: [[Machine Learning Basics]]
 
 ## 📓 Notebooks
 
-_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added._
-
-## 📓 Notes
-
-_No notes yet._
+_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added; study notes merge into this same node._
 
 ## 🔗 Connections
 

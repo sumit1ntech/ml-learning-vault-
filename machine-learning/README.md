@@ -44,14 +44,14 @@ Notebook kernel: **`.venv (3.15.3)`**.
 ## 🧠 How notes get generated
 
 **Option A — automatic (daily 21:00 IST):**  
-`scripts/notes-sync.sh` hashes every notebook, and only if something changed runs an OpenCode agent that follows [`../brain/docs/template.md`](../brain/docs/template.md) to create/merge notes in `../brain/docs/<subject>/`, link them into the Obsidian graph, and log the result in `../brain/docs/logs/notes-sync-log.xlsx`.
+`scripts/notes-sync.sh` hashes every notebook, and only if something changed runs an OpenCode agent that follows [`../brain/docs/template.md`](../brain/docs/template.md) to create/merge notes in `../brain/docs/ml-basics/<Subject>.md` (ONE node per topic), link notebooks directly in it, and log the result in `../brain/docs/logs/notes-sync-log.xlsx`.
 
 **Option B — instant:**  
 Ask the agent: *"create the md file of my code"*.
 
-**New notebook in an existing subject:** add `notebooks/<subject>/<name>.ipynb`; its notes merge into the subject's single `<Subject> Hub` note (`brain/docs/<subject>/<Subject> Hub.md` — e.g. `NumPy Hub.md`, `Pandas Hub.md`), and the `.ipynb` file gets linked directly from the `ml-basics/<Subject>.md` hub's `📓 Notebooks` section. No separate note node is created per notebook.
+**New notebook in an existing subject:** add `notebooks/<subject>/<name>.ipynb`; its notes merge into the subject's single topic node (`brain/docs/ml-basics/<Subject>.md` — e.g. `NumPy.md`, `Pandas.md`), and the `.ipynb` file gets linked directly in that node's `📓 Notebooks` section. No second hub node and no note node per notebook.
 
-**New subject:** create `notebooks/<subject>/<name>.ipynb`; the notes automation creates the matching `brain/docs/<subject>/<Subject> Hub.md` note + `ml-basics/<Subject>.md` hub, and links the notebook directly in the hub.
+**New subject:** create `notebooks/<subject>/<name>.ipynb`; the notes automation creates ONE topic node `brain/docs/ml-basics/<Subject>.md` and links the notebook directly in it.
 
 **Git auto-sync (daily 21:30 IST):** `../scripts/git-autosync.sh` commits and pushes the whole vault to GitHub. Log: `../brain/docs/logs/git-sync-log.xlsx`.
 
@@ -61,5 +61,5 @@ Ask the agent: *"create the md file of my code"*.
 
 - 🧠 Notes home: [`../brain/docs/Machine Learning Basics.md`](../brain/docs/Machine%20Learning%20Basics.md)
 - 🧩 Notes template: [`../brain/docs/template.md`](../brain/docs/template.md)
-- 📘 NumPy notes: [`../brain/docs/numpy/NumPy Hub.md`](../brain/docs/numpy/NumPy%20Hub.md)
+- 📘 NumPy notes: [`../brain/docs/ml-basics/NumPy.md`](../brain/docs/ml-basics/NumPy.md)
 - 🗺️ Workspace agent guide: [`../AGENTS.md`](../AGENTS.md)

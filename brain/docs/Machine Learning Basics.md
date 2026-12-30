@@ -12,7 +12,7 @@ status: growing
 # 🧠 Machine Learning Basics
 
 > 🗺️ **Map of Content (MOC)** — the parent node for all my machine learning learning notes.
-> Everything below links back here, and each topic note links to its own notes.
+> Everything below links back here, and each topic is ONE node holding its notes + direct notebook links.
 
 ## 📚 Topics
 
@@ -30,18 +30,13 @@ status: growing
 brain/docs/
 ├── 🧠 Machine Learning Basics.md   ← this MOC
 ├── 🧩 template.md                  ← universal notes template
-├── ml-basics/                      ← topic hubs
+├── ml-basics/                      ← ONE topic node per subject (notes + notebook links live here)
 │   ├── 🧮 NumPy.md
 │   ├── 🐼 Pandas.md
 │   ├── 📊 Matplotlib.md
 │   ├── 🎨 Seaborn.md
 │   └── 🤖 Scikit-learn.md
-├── numpy/
-│   └── 📘 NumPy Hub.md
-├── pandas/                         ← notes coming soon
-├── matplotlib/                     ← notes coming soon
-├── seaborn/                        ← notes coming soon
-├── scikit-learn/                   ← notes coming soon
+├── pandas/ matplotlib/ seaborn/ scikit-learn/   ← placeholder folders
 └── logs/
     ├── 📊 notes-sync-log.xlsx      ← Excel notes automation history
     ├── 📊 git-sync-log.xlsx        ← Excel git auto-commit/push history
@@ -58,5 +53,5 @@ brain/docs/
 
 ## 📝 Notes
 
-- Add a new `[[Topic]]` node in `brain/docs/ml-basics/` when starting a new library.
-- Link each new topic note from its topic hub (e.g. NumPy notes → [[NumPy Hub]], notebooks → [[NumPy]]).
+- Add ONE new `[[Topic]]` node in `brain/docs/ml-basics/` when starting a new library (e.g. a future `Deep Learning` node is a single file `ml-basics/Deep Learning.md`).
+- Each topic is ONE node (e.g. [[NumPy]], [[Pandas]]) holding all notes + direct `[[<name>.ipynb]]` notebook links — never a separate hub/notes pair or per-notebook node.

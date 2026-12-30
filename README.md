@@ -70,12 +70,8 @@ ml-learning-vault-/
 │   └── docs/
 │       ├── Machine Learning Basics.md   ← 🗺️ parent MOC / graph root
 │       ├── template.md                  ← 🧩 universal notebook → notes template
-│       ├── ml-basics/                   ← topic hubs (NumPy, Pandas, Matplotlib, ...)
-│       ├── numpy/                       ← subject notes (generated)
-│       ├── pandas/
-│       ├── matplotlib/
-│       ├── seaborn/
-│       ├── scikit-learn/
+│       ├── ml-basics/                   ← ONE topic node per subject (NumPy.md, Pandas.md, Matplotlib.md, ...)
+│       ├── pandas/ matplotlib/ seaborn/ scikit-learn/   ← placeholder folders
 │       └── logs/
 │           ├── notes-sync-log.xlsx      ← 📊 notes automation history
 │           └── git-sync-log.xlsx        ← 📊 git automation history
@@ -108,9 +104,8 @@ ml-learning-vault-/
 
 ```text
 🧠 Machine Learning Basics
-├── 🧮 NumPy
-│   ├── 📘 NumPy Hub           ← ONE note per subject
-│   ├── 📓 basics.ipynb        ← every notebook file links directly to its hub
+├── 🧮 NumPy                 ← ONE node per topic (all notes live here)
+│   ├── 📓 basics.ipynb      ← every notebook file links directly to its topic node
 │   └── 📓 questions.ipynb
 ├── 🐼 Pandas
 ├── 📊 Matplotlib
@@ -118,9 +113,9 @@ ml-learning-vault-/
 └── 🤖 Scikit-learn
 ```
 
-> 🧭 **Graph rule:** one subject → one subject note node named `<Subject> Hub` (`brain/docs/<subject>/<Subject> Hub.md`, e.g. `NumPy Hub`, `Pandas Hub`), and every `.ipynb` notebook connects **directly** to its subject hub (`[[questions.ipynb]]` → `NumPy`). No separate note node is created per notebook.
+> 🧭 **Graph rule:** one subject → **ONE topic node total**, named `<Subject>` (`brain/docs/ml-basics/<Subject>.md` — e.g. `NumPy`, `Pandas`). That single node holds all study notes + direct notebook links (`[[questions.ipynb]]` → `NumPy`). No `NumPy Hub` / second node, no note node per notebook.
 
-Every note links **up** to its topic hub and to the parent MOC, so the graph grows itself as each topic is added. Start reading at [`brain/docs/Machine Learning Basics.md`](brain/docs/Machine%20Learning%20Basics.md).
+Every topic node links **up** to the parent MOC, and each `.ipynb` notebook links directly to its topic node, so the graph grows itself as each topic is added. Start reading at [`brain/docs/Machine Learning Basics.md`](brain/docs/Machine%20Learning%20Basics.md).
 
 ---
 
@@ -147,14 +142,14 @@ pip install -r machine-learning/requirements.txt
 ## 📝 Adding new notes
 
 **Option A — automatic 🤖**  
-Create or edit any notebook under `machine-learning/notebooks/<subject>/`. At 21:00 IST the Notes Sync agent detects the change, merges the notes into the subject's single note (`<Subject> Hub.md`), links the `.ipynb` file directly from the subject hub, and logs it in Excel. At 21:30 IST Git Auto-Sync commits and pushes everything.
+Create or edit any notebook under `machine-learning/notebooks/<subject>/`. At 21:00 IST the Notes Sync agent detects the change, merges the notes into the subject's single topic node (`brain/docs/ml-basics/<Subject>.md` — e.g. `NumPy.md`, `Pandas.md`), links the `.ipynb` file directly in its `📓 Notebooks` section, and logs it in Excel. At 21:30 IST Git Auto-Sync commits and pushes everything.
 
 **Option B — instant ⚡**  
 Ask your OpenCode agent: *"create the md file of my code"*. It follows [`brain/docs/template.md`](brain/docs/template.md), merges only the new cells (using the sync ledger), and updates the graph + logs.
 
 **Adding a brand-new subject 🆕**
 1. Create `machine-learning/notebooks/<subject>/` and add a notebook.
-2. The agent auto-creates `brain/docs/<subject>/<Subject> Hub.md` + `brain/docs/ml-basics/<Subject>.md`, links the `.ipynb` directly in the hub, and links the hub from the parent MOC.
+2. The agent auto-creates ONE topic node `brain/docs/ml-basics/<Subject>.md` (e.g. `Pandas.md`), links the `.ipynb` directly in its `📓 Notebooks` section, and links the node from the parent MOC.
 
 ---
 

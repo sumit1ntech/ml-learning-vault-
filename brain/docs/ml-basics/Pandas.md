@@ -1,26 +1,22 @@
 ---
 title: Pandas
-type: moc
+type: topic
 tags:
   - pandas
   - topic
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-30
 status: seed
 ---
 
 # 🐼 Pandas
 
-> 📚 Topic hub for learning **Pandas** (DataFrames, Series, data cleaning).
+> 📚 Single topic node for learning **Pandas** (DataFrames, Series, data cleaning).
 > ⬆️ Parent: [[Machine Learning Basics]]
 
 ## 📓 Notebooks
 
-_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added._
-
-## 📓 Notes
-
-_No notes yet — `notebooks/pandas/` is ready for the first notebook._
+_No notebooks yet — link each `[[<name>.ipynb]]` directly here when added; study notes merge into this same node._
 
 ## 🔗 Connections
 
