@@ -366,7 +366,7 @@ print(f"Data Type: {arr2.dtype}")
 print(f"Total Storage: {arr2.nbytes}")
 ```
 
-**Output:**
+**Output:** *(expected — this cell has no stored output in the notebook)*
 
 ```text
 float64
