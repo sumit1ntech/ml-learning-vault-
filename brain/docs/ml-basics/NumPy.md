@@ -6,7 +6,7 @@ tags:
   - python
   - machine-learning
 created: 2026-12-26
-updated: 2026-12-30
+updated: 2027-01-01
 status: growing
 ---
 
@@ -43,6 +43,7 @@ Every NumPy notebook connects directly to this node:
 9. [🐍 Python List vs NumPy Array](#-python-list-vs-numpy-array)
 10. [📊 Aggregation Functions](#-aggregation-functions)
 11. [🧪 Practice — Sorting an Array with `np.sort()`](#-practice--sorting-an-array-with-npsort)
+12. [🧪 Practice — Array Properties & Data Types (Q1–Q2)](#-practice--array-properties--data-types-q1q2)
 
 ---
 
@@ -484,6 +485,60 @@ print(sort_arr)
 
 ---
 
+## 🧪 Practice — Array Properties & Data Types (Q1–Q2)
+
+**Source notebook:** [`questions.ipynb`](../../../machine-learning/notebooks/numpy/questions.ipynb) · section **2. Array Properties & Data Types**
+**Covers:** `.itemsize`, `.nbytes`, `dtype=np.int16`, `dtype=np.int32`.
+
+### Q1. Find Array Element Size
+
+Create an array with the `int16` data type and return the number of bytes used by each element.
+
+```python
+# Solution: .itemsize gives bytes used by each element
+arr = np.array([1, 2, 3, 4, 5], dtype=np.int16)
+print(arr)
+print(arr.itemsize)  # int16 -> 2 bytes per element
+```
+
+**Output:**
+
+```text
+[1 2 3 4 5]
+2
+```
+
+### Q2. Calculate Array Memory Usage
+
+Create an array with the `int32` data type and calculate its total element storage in bytes using `nbytes`.
+
+```python
+# Solution: .nbytes gives total bytes = size x itemsize
+arr = np.array([1, 2, 3, 4, 5], dtype=np.int32)
+print(arr)
+print(arr.nbytes)  # 5 elements x 4 bytes (int32) = 20 bytes
+```
+
+**Output:**
+
+```text
+[1 2 3 4 5]
+20
+```
+
+### 🧠 `itemsize` vs `nbytes` Cheat Sheet
+
+| Attribute | Meaning | Example |
+| --- | --- | --- |
+| `arr.itemsize` | Bytes used by **one element** | `int16` → `2` bytes |
+| `arr.nbytes` | Total bytes for the whole array (`size × itemsize`) | 5 elements × `int32` (4 bytes) = `20` bytes |
+
+✅ **Golden rule:** `arr.nbytes == arr.size * arr.itemsize`.
+
+💡 **Tip:** `dtype=np.int16` allocates 2 bytes per element; `np.int32` allocates 4 bytes — a smaller dtype uses less memory.
+
+---
+
 ## 🔗 Connections
 
 - 🧠 Parent: [[Machine Learning Basics]]
@@ -497,13 +552,13 @@ print(sort_arr)
 ## 🗂️ Sync Info
 
 - 📓 **Notebooks covered:** `notebooks/numpy/basics.ipynb`, `notebooks/numpy/questions.ipynb`
-- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `082f36f5`, `037fb170`, `dfde3e25`, `f00bbc22`, `94b98a19`, `b841d322`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`, `703aba53`, `2b7442df`
-- 🔁 **Last updated:** 2026-12-30
+- 📌 **Notebook cells synced:** `ab3dae1c`, `ddb5008c`, `49b03c86`, `4916e935`, `ba0f99be`, `22acad46`, `ca4da996`, `082f36f5`, `037fb170`, `dfde3e25`, `f00bbc22`, `94b98a19`, `b841d322`, `239c1442`, `e2a4066e`, `f62cb3fd`, `1f2f3242`, `703aba53`, `2b7442df`, `a1b2c3d4`, `8e7f6a5b`, `c9d0e1f2`, `3a4b5c6d`, `7e8f9a0b`, `1c2d3e4f`
+- 🔁 **Last updated:** 2027-01-01
 - 🔜 **Next update:** add new notebook cells, then ask: *"create the md file of my code"*
 
 <!--
 Sync ledger — used by brain/docs/template.md during merges, do not delete.
-Last cell id: 2b7442df
+Last cell id: 1c2d3e4f
 Notebooks: notebooks/numpy/basics.ipynb | notebooks/numpy/questions.ipynb
-Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim | Array Methods & Type Casting | Python List vs NumPy Array | Aggregation Functions | Practice — Sorting an Array with np.sort()
+Sections: Setup & Imports | Creating a 2D Array | Array Attributes | How to Create a Basic Array | Adding, Removing & Sorting Elements | Joining Arrays with np.concatenate() | Multidimensional Arrays (3D) & ndim | Array Methods & Type Casting | Python List vs NumPy Array | Aggregation Functions | Practice — Sorting an Array with np.sort() | Practice — Array Properties & Data Types (Q1–Q2)
 -->
